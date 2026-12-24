@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR">
-<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com/repos/brunocddias-wq/rotinas/contents/versoes.json; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rotinas | Qwen3</title>
 <script>
@@ -427,7 +427,7 @@ textarea{min-height:84px;resize:vertical;line-height:1.5}
 <input id="cfgNome" autocomplete="given-name" style="display:block;margin:16px 0;width:100%;padding:10px" required maxlength="60">
 <p id="cfgErro" role="alert"></p>
 <button type="button" class="secondary" id="cfgCancelar">Cancelar</button> <button type="submit" class="secondary">Salvar nome</button>
-</form></dialog><div class="layout"><aside><div class="brand"><b style="font-size:19px">EMPRESA_CONFIG</b><span class="brandtext">Central de trabalho</span><span class="brandsub">Demandas e follow-ups</span></div><div class="label">Acompanhamento</div><button class="nav active" data-page="today"><span class="ico">★</span><span class="navtext">Hoje</span><span class="nbadge" id="todayBadge"></span></button><button class="nav" data-page="quick"><span class="ico">⌕</span><span class="navtext">Acesso rápido</span></button><button class="nav" data-page="follow"><span class="ico">☑</span><span class="navtext">Follow-ups</span></button><button class="nav" data-page="tickets"><span class="ico">▤</span><span class="navtext">Tickets</span></button><button class="nav" data-page="radar" title="Radar de terceiros"><span class="ico">◎</span><span class="navtext">Radar de terceiros</span></button><button class="nav" data-page="clients"><span class="ico">▦</span><span class="navtext">Por cliente</span></button><button class="nav" data-page="next"><span class="ico">↗</span><span class="navtext">Próximos passos</span></button><button class="nav" data-page="agendas"><span class="ico">▣</span><span class="navtext">E-mails com agenda</span></button><div class="label">Consultas</div><button class="nav" data-page="history"><span class="ico">◷</span><span class="navtext">Concluídas / histórico</span></button><button class="nav" data-page="ideas"><span class="ico">✎</span><span class="navtext">Sugestões de melhoria</span><span class="nbadge" id="ideasBadge"></span></button><div class="sidefoot"><span id="connection" class="connection">Base não vinculada</span><br><button class="secondary" id="openData">Abrir base local</button><button class="themebtn" id="themeBtn" type="button" title="Alternar tema claro/escuro">◐ Tema claro / escuro</button><button class="themebtn" id="srcBtn" type="button" title="Escolher onde abrir os links do Teams">↗ Teams: no aplicativo</button><small>Sem vincular a base, alterações ficam neste navegador. Vincule o JSON para salvar na pasta local.</small></div></aside><main><div class="crumb">Central de trabalho　/　Demandas e follow-ups</div><div class="head"><div><h1 class="title" id="pageTitle">Hoje</h1><p class="subtitle" id="pageSubtitle">O que precisa da sua atenção agora.</p></div><div class="head-actions"><button class="secondary reconnect-top" id="reconnectTop" type="button" hidden title="Religar o JSON da pasta da Central">🔗 Reconectar base</button><button class="secondary" id="cfgAbrir">Configurações</button><button class="secondary refresh-btn" id="refreshBtn" title="Iniciar ou acompanhar a varredura local" aria-label="Atualizar dados"><span class="refresh-icon" aria-hidden="true">↻</span><span>Atualizar</span></button><button class="primary" id="newBtn">＋ Nova demanda</button></div></div>
+</form></dialog><div class="layout"><aside><div class="brand"><b style="font-size:19px">EMPRESA_CONFIG</b><span class="brandtext">Central de trabalho</span><span class="brandsub">Demandas e follow-ups</span><button type="button" id="verAbrir" title="Versão e atualizações" style="display:block;padding:6px 9px;margin-top:10px;font-size:11px;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:8px">Versão 0.9.3 · Verificar</button></div><div class="label">Acompanhamento</div><button class="nav active" data-page="today"><span class="ico">★</span><span class="navtext">Hoje</span><span class="nbadge" id="todayBadge"></span></button><button class="nav" data-page="quick"><span class="ico">⌕</span><span class="navtext">Acesso rápido</span></button><button class="nav" data-page="follow"><span class="ico">☑</span><span class="navtext">Follow-ups</span></button><button class="nav" data-page="tickets"><span class="ico">▤</span><span class="navtext">Tickets</span></button><button class="nav" data-page="radar" title="Radar de terceiros"><span class="ico">◎</span><span class="navtext">Radar de terceiros</span></button><button class="nav" data-page="clients"><span class="ico">▦</span><span class="navtext">Por cliente</span></button><button class="nav" data-page="next"><span class="ico">↗</span><span class="navtext">Próximos passos</span></button><button class="nav" data-page="agendas"><span class="ico">▣</span><span class="navtext">E-mails com agenda</span></button><div class="label">Consultas</div><button class="nav" data-page="history"><span class="ico">◷</span><span class="navtext">Concluídas / histórico</span></button><button class="nav" data-page="ideas"><span class="ico">✎</span><span class="navtext">Sugestões de melhoria</span><span class="nbadge" id="ideasBadge"></span></button><div class="sidefoot"><span id="connection" class="connection">Base não vinculada</span><br><button class="secondary" id="openData">Abrir base local</button><button class="themebtn" id="themeBtn" type="button" title="Alternar tema claro/escuro">◐ Tema claro / escuro</button><button class="themebtn" id="srcBtn" type="button" title="Escolher onde abrir os links do Teams">↗ Teams: no aplicativo</button><small>Sem vincular a base, alterações ficam neste navegador. Vincule o JSON para salvar na pasta local.</small></div></aside><main><div class="crumb">Central de trabalho　/　Demandas e follow-ups</div><div class="head"><div><h1 class="title" id="pageTitle">Hoje</h1><p class="subtitle" id="pageSubtitle">O que precisa da sua atenção agora.</p></div><div class="head-actions"><button class="secondary reconnect-top" id="reconnectTop" type="button" hidden title="Religar o JSON da pasta da Central">🔗 Reconectar base</button><button class="secondary" id="cfgAbrir">Configurações</button><button class="secondary refresh-btn" id="refreshBtn" title="Iniciar ou acompanhar a varredura local" aria-label="Atualizar dados"><span class="refresh-icon" aria-hidden="true">↻</span><span>Atualizar</span></button><button class="primary" id="newBtn">＋ Nova demanda</button></div></div>
 <section class="page active" id="today"><div class="hero2"><div><div class="hd" id="tdDate"></div><h2 id="tdGreet">Hoje</h2><p class="ht" id="tdText"></p></div><div class="hs" id="tdStats"></div></div><div class="tcard" style="padding:16px;margin:12px 0"><strong>Central local · Qwen3 4B</strong> <span id="scanSummary"></span><p id="scanState"></p><details id="localQueue" style="margin-top:10px"></details><textarea hidden id="scanText"></textarea><button hidden id="copyScan"></button></div><div class="tg"><div class="tcol" id="tdMain"></div><div class="tcol" id="tdSide"></div></div></section>
 <section class="page" id="quick"><div class="quick-head"><h2>Acesso rápido</h2><p>Todas as demandas em uma linha para consulta rápida.</p></div><div class="tablewrap"><table class="quick-table"><thead><tr><th>Cliente</th><th>Data</th><th>Urgência</th><th>Demanda e resumo</th><th>Status</th></tr></thead><tbody id="quickRows"></tbody></table></div></section><section class="page" id="tickets"><div class="quick-head"><h2>Tickets</h2><p>Chamados da carteira com origem ou referência de ticket.</p></div><div class="tablewrap"><table class="quick-table"><thead><tr><th>Cliente</th><th>Ticket</th><th>Demanda</th><th>Responsável</th><th>Prazo</th><th>Status</th><th>Fonte</th></tr></thead><tbody id="ticketRows"></tbody></table></div></section><section class="page" id="follow"><div id="stats" class="stats"></div><div class="toolbar"><input id="search" placeholder="Buscar demanda, cliente ou responsável"><select id="filterStatus"><option value="open">Abertas e em andamento</option><option value="all">Todas as demandas</option><option value="done">Concluídas</option></select><select id="filterTurn"><option value="all">Qualquer responsável</option><option value="waiting">Aguardando retorno</option><option value="mine">Ação comigo</option><option value="overdue">Vencidas (prazo passado)</option></select><select id="sortMode" title="Ordenação das demandas"><option value="date">Mais antigas primeiro</option><option value="manual">Ordem manual</option></select><select id="filterPriority"><option value="all">Todas as prioridades</option><option>Urgente</option><option>Alta</option><option>Normal</option><option>Baixa</option></select></div><div class="resize-hint">Arraste as divisórias entre os títulos das colunas para ajustar a largura. As medidas ficam salvas nesta base.</div><div id="taskTable"></div></section>
 <section class="page" id="radar">
@@ -891,7 +891,55 @@ function renderToday(){
  const _r=render;render=function(){const r=_r.apply(this,arguments);try{renderIdeas()}catch(e){}return r};
  try{renderIdeas()}catch(e){}
 })();
+</script><dialog id="verDialog" aria-labelledby="verTitulo" style="background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:16px;width:min(430px,92vw);padding:24px">
+<h2 id="verTitulo" style="margin-top:0">Versão e atualizações</h2>
+<p style="line-height:1.6"><strong>Rotinas</strong><br>Versão instalada <b id="verAtual">0.9.3</b> · Piloto</p>
+<p id="verStatus" role="status" aria-live="polite" style="padding:12px;background:var(--field);border-radius:8px;line-height:1.5">Consulte a versão disponível no GitHub.</p>
+<p id="verHora" style="font-size:12px;color:var(--muted)"></p>
+<p style="line-height:1.55;font-size:13px">A consulta é manual e lê apenas os números das versões. Nenhum e-mail ou dado do painel é enviado. Nada será instalado automaticamente. </p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+<button type="button" id="verConsultar">Verificar atualização</button>
+<a id="verLink" class="secondary" href="https://github.com/brunocddias-wq/rotinas/releases/latest" rel="noopener noreferrer" target="_blank">Ver no GitHub ↗</a>
+<button type="button" class="secondary" id="verFechar">Fechar</button></div></dialog>
+<script>
+(()=>{
+ const el=id=>document.getElementById(id);
+ const atual=el('verAtual').textContent.trim(), canal='publica', chave='rotinas.versao.'+canal;
+ const url='https://api.github.com/repos/brunocddias-wq/rotinas/contents/versoes.json?ref=main';
+ function compararVersao(a,b){
+  const padrao=/^(0|[1-9]\d{0,5})\.(0|[1-9]\d{0,5})\.(0|[1-9]\d{0,5})$/;
+  if(typeof a!=='string'||typeof b!=='string'||!padrao.test(a)||!padrao.test(b))throw Error('formato');
+  const x=a.split('.').map(Number),y=b.split('.').map(Number);
+  for(let i=0;i<3;i++)if(x[i]!==y[i])return Math.sign(x[i]-y[i]);
+  return 0;
+ }
+ function exibir(v,data,historico){
+  const ordem=compararVersao(v,atual);
+  el('verStatus').textContent=(historico?'Na última consulta, a versão publicada era '+v+'.':ordem>0?'Atualização disponível · '+v:ordem===0?'Você está na versão mais recente · '+v:'Sua versão está à frente da publicada · '+v);
+  el('verHora').textContent='Última consulta bem-sucedida em '+new Date(data).toLocaleString('pt-BR');
+  el('verAbrir').textContent=ordem>0?'Versão '+atual+' · Nova '+v:'Versão '+atual+' · Verificar';
+  el('verLink').textContent=ordem>0?'Abrir atualização ↗':'Ver no GitHub ↗';
+ }
+ try{const item=JSON.parse(localStorage.getItem(chave));if(item)exibir(item.v,item.data,true)}catch{}
+ el('verAbrir').onclick=()=>el('verDialog').showModal();
+ el('verFechar').onclick=()=>el('verDialog').close();
+ el('verConsultar').onclick=async()=>{
+  const botao=el('verConsultar');if(botao.disabled)return;
+  botao.disabled=true;el('verStatus').textContent='Consultando o GitHub…';
+  const ctrl=new AbortController(),limite=setTimeout(()=>ctrl.abort(),12000);
+  try{
+   const r=await fetch(url,{headers:{Accept:'application/vnd.github.raw+json'},credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:ctrl.signal});
+   if(!r.ok)throw Error(String(r.status));
+   const dados=await r.json(),v=dados[canal],data=Date.now();
+   exibir(v,data,false);
+   try{localStorage.setItem(chave,JSON.stringify({v,data}))}catch{}
+  }catch(e){
+   el('verStatus').textContent=['403','429'].includes(e.message)?'O GitHub limitou a consulta. Aguarde ou confira pelo link abaixo.':'Não foi possível confirmar a versão. Confira a rede ou abra a página no GitHub.';
+  }finally{clearTimeout(limite);botao.disabled=false}
+ };
+})();
 </script></body></html>
+
 
 
 

@@ -2,9 +2,9 @@
 
 Painel local para Windows e Microsoft 365 com classificação via Ollama e rascunhos de resposta no Outlook.
 
-**Versão piloto 0.9.2** · Windows x64 · Microsoft 365 · Envio manual
+**Versão piloto 0.9.3** · Windows x64 · Microsoft 365 · Envio manual
 
-[Baixar o instalador completo em ZIP](https://github.com/brunocddias-wq/rotinas/releases/download/v0.9.2/Rotinas-v0.9.2.zip) · [Instruções](https://github.com/brunocddias-wq/rotinas/releases/download/v0.9.2/Rotinas-v0.9.2.txt) · [Conferir SHA-256](SHA256SUMS.txt)
+[Baixar o instalador completo em ZIP](https://github.com/brunocddias-wq/rotinas/releases/download/v0.9.3/Rotinas-v0.9.3.zip) · [Instruções](https://github.com/brunocddias-wq/rotinas/releases/download/v0.9.3/Rotinas-v0.9.3.txt) · [Conferir SHA-256](SHA256SUMS.txt)
 
 Use o ZIP da release para instalar. A primeira configuração exige que você conecte suas contas e importe dois fluxos no Power Automate. Confira os destinatários de cada rascunho antes de enviar. A validação em computadores novos e no Outlook de outras contas ainda está pendente.
 
@@ -17,7 +17,7 @@ O instalador verifica a sincronização automaticamente e abre o painel quando t
 
 Painel de acompanhamento de demandas para Windows e Microsoft 365. Reúne prévias de mensagens, organiza solicitações para revisão e prepara cobranças no Outlook. A decisão de cobrar e o envio são humanos.
 
-**Versão 0.9.2 — piloto.** A instalação em um perfil novo e a importação dos dois pacotes personalizados precisam ser homologadas antes da distribuição ampla.
+**Versão 0.9.3 — piloto.** A instalação em um perfil novo e a importação dos dois pacotes personalizados precisam ser homologadas antes da distribuição ampla.
 
 ## Arquitetura
 
@@ -73,7 +73,7 @@ O perfil fica no PC. Só o texto preparado para a cobrança e os dados operacion
 Use uma edição por perfil Windows. Ao atualizar de uma versão anterior, pause a tarefa e o fluxo de rascunhos antigos antes da troca. Atualize o fluxo de rascunhos com o ZIP personalizado da pasta instalada. Execute-o e aguarde o novo comprovante. Não mantenha dois fluxos de rascunhos ativos. Retome a tarefa quando o assistente confirmar. Para o piloto, priorize uma instalação nova.
 
 
-## Atualização 0.9.2
+## Recursos introduzidos na 0.9.2
 
 Em Revisão local, abra Preparar resposta em uma mensagem do Outlook. Confira o tipo sugerido, escolha o modelo e revise a prévia. Você pode copiar o texto ou confirmar o pedido de rascunho. Se houver um rascunho na conversa, confira o conteúdo no Outlook. O fluxo não substitui um rascunho existente. Para interromper, use Parar acompanhamento e atualize a fila antes de apagar a cópia no Outlook. Um pedido já sincronizado pode ser processado até expirar.
 
@@ -81,5 +81,13 @@ A ação de resposta a todos precisa de conferência manual, especialmente em me
 
 O perfil de respostas separa a saudação, a abertura, o espaçamento e frases de apoio reconhecidas por tipo de mensagem. Requer recibo e envio identificável com despedida na prévia. O perfil geral continua valendo como padrão. O texto aprovado fica na fila local e no pedido sincronizado para o Outlook. A prévia usa voz.json, gerado localmente. Para remover as preferências, apague também voz.json ao redefinir o perfil com a leitura parada.
 
-O instalador verifica conflitos antes de baixar programas. Se o Windows tiver curl e a origem permitir, a transferência parcial pode ser retomada. A extração exige o hash previsto. Na atualização, pare o servidor anterior e pause a tarefa antes de começar. O novo fluxo Rascunhos é obrigatório. A coleta permanece compatível. O instalador espera os dois comprovantes em qualquer ordem. Se o ambiente bloquear pacotes herdados, interrompa a instalação. Não altere políticas de segurança.
+O instalador verifica conflitos antes de baixar programas. Se o Windows tiver curl e a origem permitir, a transferência parcial pode ser retomada. A extração exige o hash previsto. Na atualização, pare o servidor anterior e pause a tarefa antes de começar. O fluxo Rascunhos da 0.9.2 ou posterior é obrigatório. A coleta permanece compatível. O instalador espera os dois comprovantes em qualquer ordem. Se o ambiente bloquear pacotes herdados, interrompa a instalação. Não altere políticas de segurança.
 
+
+## Versão e atualizações
+
+Na barra lateral do painel, clique em **Versão 0.9.3 · Verificar** e depois em **Verificar atualização**. O painel consulta os números de versão publicados no GitHub e mostra o horário da última consulta bem-sucedida. A conexão externa ocorre apenas ao verificar. O GitHub recebe os dados normais da conexão, como o IP. O painel não transmite mensagens, perfil, arquivos ou credenciais.
+
+Para instalar uma atualização, abra a release correspondente à sua edição. Leia as notas, confira o hash e extraia o ZIP em uma pasta nova. Feche o painel e execute Parar servidor.bat da instalação anterior antes de executar Instalar.bat. O instalador preserva a base local. 
+
+Na passagem de 0.9.2 para 0.9.3 os fluxos permanecem iguais. Não os importe novamente se já estiverem configurados e validados. Ao migrar de 0.9.1 ou anterior, siga as orientações de atualização de Rascunhos.

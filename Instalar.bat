@@ -1,7 +1,7 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-echo ROTINAS 0.9.2 - EDICAO EXTERNA - Windows 10/11 x64
+echo ROTINAS 0.9.3 - EDICAO EXTERNA - Windows 10/11 x64
 echo Use apenas uma edicao por perfil. O painel ocupa a porta 8771.
 echo O estilo e aprendido localmente com previas de enviados. Assinatura e envio manuais.
 echo Para revisar ou pausar, abra Rotinas - Estilo de escrita depois de instalar.
@@ -32,6 +32,7 @@ set "RC=%ERRORLEVEL%"
 if not "%RC%"=="0" echo Instalacao pendente. Nao ignore alertas de seguranca. Confira LEIA-ME.txt.
 if not "%RC%"=="0" pause
 exit /b %RC%
+
 
 
 
