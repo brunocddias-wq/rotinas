@@ -1,4 +1,15 @@
-﻿function Classify($m){
+﻿function PalavrasChaveAssunto($assunto){
+ $a=($assunto -replace '^(?i:(?:RE|ENC|FW|FWD):\s*)+','' -replace '[^\p{L}\d]+',' ').Trim()
+ @(($a -split ' ')|Where-Object { $_.Length -ge 4 })
+}
+function ConclusaoVinculada($frase,$assunto,$texto){
+ $chaves=PalavrasChaveAssunto $assunto
+ if(!$chaves.Count){return $true}
+ $f=($frase -replace '[^\p{L}\d]+',' ').ToLowerInvariant()
+ foreach($c in $chaves){ if($f -match $c.ToLowerInvariant()){return $true} }
+ return $false
+}
+function Classify($m){
  $text=([net.webutility]::HtmlDecode([string]$m.body) -replace '(?im)^\s*(De|From|Enviado em|Sent):[\s\S]*$','' -replace '(?i)Classificação:\s*\[[^\]]+\]','' -replace '\s+',' ').Trim()
  $text=$text.Substring(0,[math]::Min($text.Length,1200))
  $short=($m.title -replace '^(?i:(?:RE|ENC|FW|FWD):\s*)+','').Trim()
@@ -30,7 +41,10 @@
  $ask='\?|por favor|gentileza|solicito|favor |poderia|conseguem|preciso que|aguardo|peço|confirme|envie|encaminhar aos envolvidos'
  $done='\b(concluíd[oa]s?|finalizad[oa]s?|encerrad[oa]s?|resolvid[oa]s?|encerramento comunicado|seguindo com o encerramento|disponíve(?:l|is) em produção)\b'
  if($text -match $ask -and $text -notmatch 'não (precisa|é necessário|precisam)'){$r.tipo='pedido';if($e -notmatch $ask){$e=($parts|Where-Object {$_ -match $ask}|Select-Object -First 1)}}
- elseif($text -match $done -and $text -notmatch 'não |ainda |quando |se |será |previst'){$r.tipo='concluido';$e=($parts|Where-Object {$_ -match $done}|Select-Object -First 1);if(!$e){$e=$text}}
+ elseif($text -match $done -and $text -notmatch 'não |ainda |quando |se |será |previst'){
+  $eDone=($parts|Where-Object {$_ -match $done}|Select-Object -First 1)
+  if($eDone -and (ConclusaoVinculada $eDone $short $text)){$r.tipo='concluido';$e=$eDone}else{if(!$e){$e=$text}}
+ }
  elseif($v.tipo -in 'pedido','concluido'){$r.tipo='revisar'}
  if($e -match '^(É possível|Pode ser|Consegue|Pode confirmar)\?' -and $parts.Count -ge 2){$e=$parts[[Math]::Max(0,[array]::IndexOf($parts,$e)-1)]+' '+$e}
  if($e -match '\bpeço que \p{L}{1,4}$'){$r.tipo='revisar';$e='Solicitação incompleta na prévia. Conferir mensagem original.'}
