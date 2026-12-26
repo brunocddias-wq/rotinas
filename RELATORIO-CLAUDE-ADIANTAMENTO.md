@@ -80,6 +80,16 @@ não decidir sem validar o ambiente.
 
 1. Correção 2: identificador por demanda, não só por conversa (um mesmo
    e-mail pode gerar duas tarefas legítimas).
+   - O `demandaId` passa a ser `HashId(conv + '|' + NormalizaTexto(resumo))`
+     em varredura.ps1:85, calculado após Classify.
+   - Duas obrigações distintas na mesma conversa geram demandaId diferentes
+     (nenhuma descartada); a mesma obrigação repetida gera o mesmo demandaId
+     ainda que mude acento/caixa/espaços (idempotência).
+   - O `id` (por mensagem) continua intacto para compatibilidade com
+     processedEvidence, revisaoLocal, Rascunhos.ps1, Estilo.ps1 e validador.
+   - Arquivo alterado: varredura.ps1 (função NormalizaTexto + cálculo de demandaId
+     na linha 85). Limpada: Classificar.ps1 sem alterações (indiceEvidencia removido).
+
 2. Correção 3: contexto sem corte que elimine o pedido original ou a
    resposta que o encerrou.
 3. Correção 4: identidade do usuário vinda da configuração, nunca nome fixo

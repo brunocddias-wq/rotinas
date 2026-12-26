@@ -7,6 +7,12 @@ $lock=[Threading.Mutex]::new($false,'Local\PainelRotinasScan')
 try{$entered=$lock.WaitOne(0)}catch [Threading.AbandonedMutexException]{$entered=$true}
 if(!$entered){throw 'Varredura em andamento'}
 function HashId($s){[Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($s))).Substring(0,24)}
+function NormalizaTexto($s){
+ $t=([string]$s -replace '[^\p{L}\d\s]',' ').ToLowerInvariant()
+ $t=([text.encoding]::utf8.GetString([text.encoding]::utf8.GetBytes(($t -replace '[^\x00-\x7F]',''))))
+ $t=($t -split '\s+')|Where-Object {$_}
+ return ($t -join ' ').Trim()
+}
 function SetField($o,$n,$value){$o|Add-Member NoteProperty $n $value -Force}
 . "$PSScriptRoot\Classificar.ps1"
 try{
@@ -73,10 +79,14 @@ try{
  $raw=Get-Content (Join-Path $PastaColeta $x.arquivo) -Raw|ConvertFrom-Json -DateKind String
  $src=$x.pasta;$ev=$raw.$src[$x.pos]
  if(!$ev.body -or $ev.at -ne $x.data){throw 'Origem alterada'}
- $m=@{body=([net.webutility]::HtmlDecode(($ev.body -replace '<[^>]*>',' ')));author=$x.remetente;src=$src;title=$x.assunto}
+ $m=@{body=([net.webutility]::HtmlDecode(($ev.body -replace '<[^>]*>',' ')));author=$x.remetente;src=$src;title=$x.assunto;conv=$e.conv;origin=$e.id}
  }
  $r=Classify $m
- if($r.tipo -eq 'informativo' -and $r.resumo -match '^(Aviso automático do Teams|Saudação sem|obrigad[oa][.! ]*$|ok[!. ]*$)'){$r.tipo='ruido'};SetField $x tipo $r.tipo;$x.clienteSugerido=$r.cliente;$x.resumo=$r.resumo;$x.acaoSugerida=$r.acao;$x.responsavel=$r.responsavel;$x.prazoSugerido=$r.prazo;$x.status='aguardando-revisao'
+ if($r.tipo -eq 'informativo' -and $r.resumo -match '^(Aviso automático do Teams|Saudação sem|obrigad[oa][.! ]*$|ok[!. ]*$)'){$r.tipo='ruido'}
+ $base=if($m.conv){$m.conv}else{$m.origin}
+ $demandaId=HashId ($base+'|'+(NormalizaTexto $r.resumo))
+ $x|Add-Member NoteProperty demandaId $demandaId -Force
+ SetField $x tipo $r.tipo;$x.clienteSugerido=$r.cliente;$x.resumo=$r.resumo;$x.acaoSugerida=$r.acao;$x.responsavel=$r.responsavel;$x.prazoSugerido=$r.prazo;$x.status='aguardando-revisao'
  if($Simular){$r|ConvertTo-Json -Compress}
  }catch{$fail++;$x.tentativas++;if($x.tentativas -ge 3){$x.status='revisao-manual'};Write-Warning "Classificação pendente na linha $($_.InvocationInfo.ScriptLineNumber)"}
  }}
